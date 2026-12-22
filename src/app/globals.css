@@ -1,14 +1,27 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "lenis/dist/lenis.css";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink: var(--ink);
+  --color-dark: var(--dark);
+  --color-mid: var(--mid);
+  --color-brass: var(--brass);
+  --color-brass-hi: var(--brass-hi);
+  --color-bone: var(--bone);
+  --color-cream: var(--cream);
+  --color-paper: var(--paper);
+  --color-body-copy: var(--body-copy);
+  --color-card-caption: var(--card-caption);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-dm-mono);
+  --font-display: var(--font-archivo);
+  --font-serif-italic: var(--font-instrument-serif);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -48,14 +61,29 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  --ink: #141821;
+  --dark: #0f141e;
+  --mid: #433a2d;
+  --brass: #b8893a;
+  --brass-hi: #d2a65a;
+  --bone: #f1eee8;
+  --cream: #f1eee8;
+  --paper: #f7f4ed;
+  --body-copy: #2b2f38;
+  --card-caption: #30343d;
+
+  /* Fluid unit: Desktop 1u = 100vw / 1440 */
+  --u: calc(100vw / 1440);
+  --hero-vh: 1vh;
+
+  --background: var(--dark);
+  --foreground: var(--cream);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
+  --primary: var(--brass);
+  --primary-foreground: var(--ink);
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
@@ -82,49 +110,73 @@
   --sidebar-ring: oklch(0.708 0 0);
 }
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.87 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.371 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.809 0.105 251.813);
-  --chart-2: oklch(0.623 0.214 259.815);
-  --chart-3: oklch(0.546 0.245 262.881);
-  --chart-4: oklch(0.488 0.243 264.376);
-  --chart-5: oklch(0.424 0.199 265.638);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+@media (max-width: 1023px) {
+  :root {
+    --u: calc(100vw / 1000);
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --u: calc(100vw / 420);
+  }
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
-  body {
-    @apply bg-background text-foreground;
+
+  html {
+    background-color: var(--dark);
+    scroll-behavior: auto;
   }
+
+  body {
+    background-color: var(--dark);
+    color: var(--cream);
+    font-family: var(--font-inter), sans-serif;
+    text-rendering: optimizeLegibility;
+    font-feature-settings:
+      "kern" 1,
+      "liga" 1;
+    overflow-x: clip;
+  }
+
   button:not(:disabled),
   [role="button"]:not(:disabled) {
     cursor: pointer;
   }
+}
+
+/* Typography helpers (Google Fonts pairing: Archivo Wide + Instrument Serif Italic + Inter + DM Mono) */
+.salon-display {
+  font-family: var(--font-archivo), sans-serif;
+  font-stretch: 125%;
+  font-variation-settings: "wdth" 125;
+  font-optical-sizing: auto;
+  text-transform: uppercase;
+}
+
+.salon-serif-italic {
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-kerning: normal;
+  font-feature-settings:
+    "liga" 1,
+    "dlig" 1;
+}
+
+.salon-body {
+  font-family: var(--font-inter), sans-serif;
+  font-weight: 400;
+  font-optical-sizing: auto;
+  letter-spacing: -0.005em;
+  text-wrap: pretty;
+}
+
+.salon-mono {
+  font-family: var(--font-dm-mono), monospace;
+  font-variant-numeric: tabular-nums lining-nums;
 }
