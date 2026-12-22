@@ -1,5 +1,5 @@
-import { geistMono, geistSans } from "@/lib/fonts";
-import { ReactNode } from "react";
+import { archivo, dmMono, instrumentSerif, inter } from "@/lib/fonts";
+import type { ReactNode } from "react";
 import "./globals.css";
 
 type RootLayoutProps = {
@@ -10,11 +10,9 @@ const RootLayout = ({ children }: Readonly<RootLayoutProps>) => {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+      className={`${archivo.variable} ${instrumentSerif.variable} ${inter.variable} ${dmMono.variable} antialiased`}
       suppressHydrationWarning>
-      <body>
-        <main className="mx-auto max-w-7xl px-6 py-3">{children}</main>
-      </body>
+      <body className="bg-[#0F141E] text-[#F1EEE8]">{children}</body>
     </html>
   );
 };
