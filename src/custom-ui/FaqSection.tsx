@@ -89,7 +89,7 @@ export function FaqSection() {
                 value={item.id}
                 data-faq-reveal
                 className="border-b border-[#141821]/14 transition-colors duration-300 data-[open]:border-[#141821]/30">
-                <AccordionTrigger className="group w-full gap-[calc(16*var(--u))] py-[calc(22*var(--u))] text-[#141821]/24 transition-colors duration-300 hover:text-[#141821]/65 aria-expanded:text-[#141821]">
+                <AccordionTrigger className="group w-full gap-[calc(16*var(--u))] py-[calc(22*var(--u))] text-[#141821]/65 transition-colors duration-300 hover:text-[#141821]/90 aria-expanded:text-[#141821]">
                   <span className="flex min-w-0 flex-1 items-start gap-[calc(18*var(--u))] md:gap-[calc(32*var(--u))]">
                     <span className="salon-mono salon-faq-index w-[calc(28*var(--u))] shrink-0 pt-[calc(6*var(--u))] font-medium transition-colors duration-300 group-hover:text-[#B8893A] group-aria-expanded:text-[#B8893A]">
                       {item.id}
@@ -101,7 +101,7 @@ export function FaqSection() {
                   <PlusIcon
                     aria-hidden="true"
                     strokeWidth={1.75}
-                    className="salon-faq-icon shrink-0 text-[#141821]/35 transition-[transform,color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-[#141821] group-aria-expanded:rotate-45 group-aria-expanded:text-[#B8893A]"
+                    className="salon-faq-icon shrink-0 text-[#141821]/60 transition-[transform,color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-[#141821] group-aria-expanded:rotate-45 group-aria-expanded:text-[#B8893A]"
                   />
                 </AccordionTrigger>
 

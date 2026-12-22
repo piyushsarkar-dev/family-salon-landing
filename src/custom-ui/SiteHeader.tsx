@@ -21,6 +21,8 @@ export function SiteHeader() {
   const [isLight, setIsLight] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
+  const headerRef = useRef<HTMLElement | null>(null);
+  const navRef = useRef<HTMLElement | null>(null);
   const wordmarkRef = useRef<HTMLSpanElement | null>(null);
   const burgerButtonRef = useRef<HTMLButtonElement | null>(null);
   const firstMenuLinkRef = useRef<HTMLButtonElement | null>(null);
@@ -71,18 +73,63 @@ export function SiteHeader() {
   useEffect(() => {
     if (menuOpen) {
       wasOpenRef.current = true;
+
+      const headerEl = headerRef.current;
+      const navEl = navRef.current;
+      const siblings = Array.from(
+        headerEl?.parentElement?.children ?? [],
+      ).filter(
+        (el): el is HTMLElement =>
+          el instanceof HTMLElement && el !== headerEl && el !== navEl,
+      );
+      const prevInert = siblings.map((el) => el.inert);
+      for (const el of siblings) {
+        el.inert = true;
+      }
+
       const timer = window.setTimeout(() => {
         firstMenuLinkRef.current?.focus();
       }, 150);
+
       const onKeyDown = (event: KeyboardEvent) => {
         if (event.key === "Escape") {
           handleCloseMenu();
+          return;
+        }
+        if (event.key !== "Tab") return;
+
+        const focusables = [
+          ...(headerEl?.querySelectorAll<HTMLElement>(
+            'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])',
+          ) ?? []),
+          ...(navEl?.querySelectorAll<HTMLElement>(
+            'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])',
+          ) ?? []),
+        ];
+        if (focusables.length === 0) return;
+
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        const active = document.activeElement as HTMLElement | null;
+
+        if (event.shiftKey) {
+          if (!active || !focusables.includes(active) || active === first) {
+            event.preventDefault();
+            last.focus();
+          }
+        } else if (!active || !focusables.includes(active) || active === last) {
+          event.preventDefault();
+          first.focus();
         }
       };
+
       window.addEventListener("keydown", onKeyDown);
       return () => {
         window.clearTimeout(timer);
         window.removeEventListener("keydown", onKeyDown);
+        siblings.forEach((el, idx) => {
+          el.inert = prevInert[idx] ?? false;
+        });
       };
     } else if (wasOpenRef.current) {
       wasOpenRef.current = false;
@@ -93,6 +140,7 @@ export function SiteHeader() {
   return (
     <>
       <header
+        ref={headerRef}
         className="salon-nav fixed inset-x-0 top-0 z-50"
         data-light={isLight && !menuOpen ? "true" : "false"}
         data-menu={menuOpen ? "true" : "false"}>
@@ -160,12 +208,12 @@ export function SiteHeader() {
       </header>
 
       <nav
+        ref={navRef}
         id="salon-fullscreen-menu"
         aria-label="Primary navigation"
         aria-hidden={!menuOpen}
         data-open={menuOpen ? "true" : "false"}
-        className="salon-menu-overlay fixed inset-0 z-40 flex items-center bg-[#0F141E]"
-        style={{ padding: "0 calc(46 * var(--u))" }}>
+        className="salon-menu-overlay fixed inset-0 z-40 flex items-center bg-[#0F141E]">
         <ul className="salon-menu-list flex flex-col items-start gap-[calc(8*var(--u))]">
           {MENU_LINKS.map((link, index) => (
             <li

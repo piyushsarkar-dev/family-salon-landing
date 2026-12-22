@@ -290,6 +290,8 @@
 
 /* Burger menu wipe overlay */
 .salon-menu-overlay {
+  overflow-y: auto;
+  padding: calc(96 * var(--u)) calc(46 * var(--u)) calc(48 * var(--u));
   clip-path: inset(0 0 100% 0);
   transition:
     clip-path 0.7s cubic-bezier(0.22, 1, 0.36, 1),
@@ -730,8 +732,12 @@
     letter-spacing: 0.1em;
   }
 
+  .salon-menu-overlay {
+    padding: calc(88 * var(--u)) calc(20 * var(--u)) calc(40 * var(--u));
+  }
+
   .salon-menu-list button {
-    font-size: calc(52 * var(--u));
+    font-size: clamp(32px, min(calc(52 * var(--u)), 11svh), 56px);
   }
 
   .salon-cue {

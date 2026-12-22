@@ -64,8 +64,8 @@ export function PriceListSection() {
         applyReceipts(st.progress);
       });
 
-      // Mobile (<= 767px): unpinned per-column print
-      mm.add("(max-width: 767px)", () => {
+      // Mobile (< 768px): unpinned per-column print
+      mm.add("(width < 768px)", () => {
         receiptRefs.current.forEach((handle, index) => {
           const colEl = handle?.getColumnElement();
           if (!handle || !colEl) return;

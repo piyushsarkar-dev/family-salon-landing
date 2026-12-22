@@ -199,6 +199,14 @@ export function CalculatorReceipt({ ref, column }: CalculatorReceiptProps) {
               }}>
               {BRAND.subtitle}
             </div>
+            <div
+              className="mt-[calc(4*var(--u))] font-medium text-[#B8893A] uppercase"
+              style={{
+                fontSize: "calc(11 * var(--u))",
+                letterSpacing: "0.14em",
+              }}>
+              {column.id}
+            </div>
           </div>
 
           <hr

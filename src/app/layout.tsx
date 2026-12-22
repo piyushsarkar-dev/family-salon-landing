@@ -69,7 +69,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "BarberShop",
+      "@type": "HairSalon",
       name: BRAND.name,
       description:
         "Classic barbershop serving precision haircuts, skin fades, beard sculpting, and hot-towel straight-razor shaves since 2004.",

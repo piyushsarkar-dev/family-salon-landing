@@ -150,7 +150,27 @@ export function SeamlessLoopVideo({
         window.clearTimeout(switchTimerRef.current);
         switchTimerRef.current = null;
       }
-      switchingRef.current = false;
+      if (switchingRef.current) {
+        const activeSlot = activeSlotRef.current;
+        const standbySlot: 0 | 1 = activeSlot === 0 ? 1 : 0;
+        const activeVideo = videos[activeSlot];
+        const standbyVideo = videos[standbySlot];
+
+        standbyVideo.pause();
+        try {
+          standbyVideo.currentTime = 0;
+        } catch {
+          // Ignore seek errors
+        }
+        standbyVideo.style.transition = "none";
+        standbyVideo.style.opacity = "0";
+        standbyVideo.style.zIndex = "2";
+
+        activeVideo.style.transition = "none";
+        activeVideo.style.opacity = "1";
+        activeVideo.style.zIndex = "1";
+        switchingRef.current = false;
+      }
     };
   }, [playing, loopAt, crossFadeMs]);
 
