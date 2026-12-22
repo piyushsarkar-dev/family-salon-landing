@@ -465,3 +465,34 @@
 .salon-payoff-actions {
   gap: calc(12 * var(--u));
 }
+
+.salon-story-grid {
+  display: grid;
+  grid-template-columns: calc(560 * var(--u)) 1fr;
+  column-gap: calc(96 * var(--u));
+  padding: calc(150 * var(--u)) calc(34 * var(--u)) 0 calc(66 * var(--u));
+}
+
+.salon-story-label {
+  font-size: calc(32 * var(--u));
+  line-height: 1.1;
+}
+
+.salon-story-headline {
+  font-size: calc(86 * var(--u));
+  line-height: 0.92;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  margin-top: calc(40 * var(--u));
+  margin-bottom: calc(36 * var(--u));
+}
+
+.salon-story-body {
+  font-size: calc(19 * var(--u));
+  line-height: 1.5;
+  max-width: calc(500 * var(--u));
+}
+
+.salon-story-btn-wrap {
+  margin-top: calc(40 * var(--u));
+}
