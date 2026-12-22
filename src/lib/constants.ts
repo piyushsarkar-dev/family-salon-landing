@@ -1,4 +1,4 @@
-import type { MenuLinkItem, ServiceItem } from "./types";
+import type { MenuLinkItem, PriceColumn, ServiceItem } from "./types";
 
 export const BRAND = {
   name: "Family Salon",
@@ -61,6 +61,61 @@ export const SERVICES: ServiceItem[] = [
     image: "/images/service-curly-top.webp",
   },
 ];
+
+export const PRICE_COLUMNS: PriceColumn[] = [
+  {
+    id: "classic",
+    offset: 0,
+    lines: [
+      { label: "Haircut", amount: 45 },
+      { label: "Skin Fade", amount: 30 },
+      { label: "Beard Trim", amount: 20 },
+      { label: "Hot Towel Shave", amount: 25 },
+      { label: "Haircut + Beard", amount: 15 },
+    ],
+    total: 135,
+  },
+  {
+    id: "senior",
+    offset: 0.04,
+    lines: [
+      { label: "Haircut", amount: 50 },
+      { label: "Skin Fade", amount: 35 },
+      { label: "Beard Trim", amount: 20 },
+      { label: "Hot Towel Shave", amount: 25 },
+      { label: "Haircut + Beard", amount: 15 },
+    ],
+    total: 145,
+  },
+  {
+    id: "master",
+    offset: 0.12,
+    lines: [
+      { label: "Haircut", amount: 55 },
+      { label: "Skin Fade", amount: 40 },
+      { label: "Beard Trim", amount: 25 },
+      { label: "Hot Towel Shave", amount: 30 },
+      { label: "Haircut + Beard", amount: 15 },
+    ],
+    total: 165,
+  },
+];
+
+export const CALC_KEYS: readonly string[] = [
+  "7",
+  "8",
+  "9",
+  "C",
+  "4",
+  "5",
+  "6",
+  "+",
+  "1",
+  "2",
+  "3",
+  "=",
+];
+
 
 export function clamp(value: number, min = 0, max = 1): number {
   return Math.min(max, Math.max(min, value));
