@@ -1,4 +1,4 @@
-import type { MenuLinkItem } from "./types";
+import type { MenuLinkItem, ServiceItem } from "./types";
 
 export const BRAND = {
   name: "Family Salon",
@@ -33,6 +33,33 @@ export const MENU_LINKS: MenuLinkItem[] = [
   { label: "Story", target: "story" },
   { label: "Services", target: "services" },
   { label: "Prices", target: "prices" },
+];
+
+export const SERVICES: ServiceItem[] = [
+  {
+    id: "slick-back",
+    title: "Slick back",
+    caption: "A clean, timeless finish.",
+    image: "/images/service-slick-back.webp",
+  },
+  {
+    id: "buzz-cut",
+    title: "Buzz cut",
+    caption: "A low-maintenance classic.",
+    image: "/images/service-buzz-cut.webp",
+  },
+  {
+    id: "modern-mullet",
+    title: "Modern mullet",
+    caption: "Texture and shape, with attitude.",
+    image: "/images/service-modern-mullet.webp",
+  },
+  {
+    id: "curly-top",
+    title: "Curly top",
+    caption: "Natural volume, defined and controlled.",
+    image: "/images/service-curly-top.webp",
+  },
 ];
 
 export function clamp(value: number, min = 0, max = 1): number {
