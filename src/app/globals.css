@@ -578,6 +578,12 @@
   padding: calc(118 * var(--u)) calc(44 * var(--u)) 0;
 }
 
+@media (min-width: 768px) {
+  .salon-prices-sticky {
+    min-height: calc(100 * var(--hero-vh, 1vh));
+  }
+}
+
 .salon-prices-header {
   display: flex;
   align-items: center;
