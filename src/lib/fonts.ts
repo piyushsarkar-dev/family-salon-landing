@@ -1,13 +1,29 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { Archivo, DM_Mono, Instrument_Serif, Inter } from "next/font/google";
 
-export const geistSans = Geist({
+export const archivo = Archivo({
   subsets: ["latin"],
+  axes: ["wdth"],
   display: "swap",
-  variable: "--font-geist-sans",
+  variable: "--font-archivo",
 });
 
-export const geistMono = Geist_Mono({
+export const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: "italic",
+  display: "swap",
+  variable: "--font-instrument-serif",
+});
+
+export const inter = Inter({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-geist-mono",
+  variable: "--font-inter",
+});
+
+export const dmMono = DM_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  display: "swap",
+  variable: "--font-dm-mono",
 });
