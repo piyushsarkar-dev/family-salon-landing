@@ -179,12 +179,16 @@ export function scrollToSection(target: ScrollTarget): void {
 
   let destination: number | HTMLElement = 0;
 
-  if (target === "story") {
+  if (target === "top") {
+    destination = 0;
+  } else if (target === "story") {
     const heroTrigger = ScrollTrigger.getById("hero-walk");
     destination =
       heroTrigger ? heroTrigger.end : (document.getElementById("story") ?? 0);
   } else if (target === "services") {
     destination = document.getElementById("services") ?? 0;
+  } else if (target === "faq") {
+    destination = document.getElementById("faq") ?? 0;
   } else {
     const pricesTrigger = ScrollTrigger.getById("prices-pin");
     destination =

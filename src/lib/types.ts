@@ -19,7 +19,7 @@ export type PriceColumn = {
 
 export type MenuLinkItem = {
   label: string;
-  target: "story" | "services" | "prices";
+  target: Exclude<ScrollTarget, "top">;
 };
 
 export type FaqItem = {
@@ -34,4 +34,4 @@ export type ReceiptHandle = {
   getColumnElement: () => HTMLDivElement | null;
 };
 
-export type ScrollTarget = "story" | "services" | "prices";
+export type ScrollTarget = "top" | "story" | "services" | "prices" | "faq";

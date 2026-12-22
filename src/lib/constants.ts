@@ -33,6 +33,7 @@ export const MENU_LINKS: MenuLinkItem[] = [
   { label: "Story", target: "story" },
   { label: "Services", target: "services" },
   { label: "Prices", target: "prices" },
+  { label: "FAQ", target: "faq" },
 ];
 
 export const SERVICES: ServiceItem[] = [
