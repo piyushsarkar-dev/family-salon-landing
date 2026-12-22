@@ -573,3 +573,33 @@
     inset 0 calc(2 * var(--u)) calc(5 * var(--u)) rgba(20, 24, 33, 0.35),
     inset 0 0 0 1px rgba(20, 24, 33, 0.22);
 }
+
+.salon-prices-sticky {
+  padding: calc(118 * var(--u)) calc(44 * var(--u)) 0;
+}
+
+.salon-prices-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(24 * var(--u));
+}
+
+.salon-prices-headline {
+  font-size: calc(66 * var(--u));
+  line-height: 1;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+
+.salon-calcs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: calc(24 * var(--u));
+  margin-top: calc(44 * var(--u));
+}
+
+.salon-calc-col {
+  width: calc(326 * var(--u));
+  justify-self: center;
+}
