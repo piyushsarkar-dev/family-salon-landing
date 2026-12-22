@@ -1,17 +1,21 @@
-import { Metadata } from "next";
+import { FaqSection } from "@/custom-ui/FaqSection";
+import { PriceListSection } from "@/custom-ui/PriceListSection";
+import { ServicesSection } from "@/custom-ui/ServicesSection";
+import { SiteHeader } from "@/custom-ui/SiteHeader";
+import { StorySection } from "@/custom-ui/StorySection";
+import { WalkHero } from "@/custom-ui/WalkHero";
 
-export const metadata: Metadata = {
-  title: "Family Salon Landing",
-  description:
-    "Family Salon Landing Page built with Next.js 14, Tailwind CSS, and TypeScript",
-};
-
-const page = () => {
+const Page = () => {
   return (
-    <section className="grid h-[90dvh] place-items-center">
-      Welcome to the Family Salon
+    <section className="relative w-full bg-[#0F141E]">
+      <SiteHeader />
+      <WalkHero />
+      <StorySection />
+      <ServicesSection />
+      <PriceListSection />
+      <FaqSection />
     </section>
   );
 };
 
-export default page;
+export default Page;
