@@ -3,6 +3,18 @@ export const BRAND = {
   subtitle: "Barbershop",
 } as const;
 
+export const ASSETS = {
+  streetPlate: "/images/street-facade.webp",
+  chairScene: "/images/chair-scene.webp",
+  storyStill: "/images/story-shave.webp",
+  chairIdleLoop:
+    "https://cdn.coverr.co/videos/coverr-cutting-a-man-s-hair-2016/1080p.mp4",
+  chairIdleLoopAt: 16.3,
+  storyRazorLoop:
+    "https://cdn.coverr.co/videos/coverr-hair-grooming-in-barbershop-5246/1080p.mp4",
+  storyRazorLoopAt: 11.8,
+} as const;
+
 export const LAYOUT = {
   TABLET_MAX: 1023,
   MOBILE_MAX: 767,
