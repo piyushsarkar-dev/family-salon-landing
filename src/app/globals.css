@@ -322,6 +322,76 @@
   transition-delay: var(--menu-delay, 0s), var(--menu-delay, 0s), 0s;
 }
 
+/* Receipt torn bottom edge using explicit longhand mask properties
+ * (avoids LightningCSS shorthand issues) and crisp repeating SVG teeth. */
+.salon-receipt-shadow {
+  filter: drop-shadow(
+      0 calc(6 * var(--u)) calc(12 * var(--u)) rgba(20, 24, 33, 0.12)
+    )
+    drop-shadow(0 1px 0 rgba(20, 24, 33, 0.06));
+}
+
+.salon-receipt-paper {
+  --tooth-w: calc(12 * var(--u));
+  --tooth-h: calc(7 * var(--u));
+  -webkit-mask-image:
+    linear-gradient(#000, #000),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 7' preserveAspectRatio='none'%3E%3Cpolygon points='0,0 12,0 6,7' fill='%23000'/%3E%3C/svg%3E");
+  -webkit-mask-position:
+    top left,
+    bottom left;
+  -webkit-mask-size:
+    100% calc(100% - var(--tooth-h) + 0.75px),
+    var(--tooth-w) var(--tooth-h);
+  -webkit-mask-repeat: no-repeat, repeat-x;
+  mask-image:
+    linear-gradient(#000, #000),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 7' preserveAspectRatio='none'%3E%3Cpolygon points='0,0 12,0 6,7' fill='%23000'/%3E%3C/svg%3E");
+  mask-position:
+    top left,
+    bottom left;
+  mask-size:
+    100% calc(100% - var(--tooth-h) + 0.75px),
+    var(--tooth-w) var(--tooth-h);
+  mask-repeat: no-repeat, repeat-x;
+}
+
+/* Calculator tactile cream keys */
+.salon-calc-key {
+  background: linear-gradient(180deg, #f4f0e7 0%, #ddd7ca 100%);
+  box-shadow: 0 2px 0 #8d8778;
+  color: #141821;
+}
+
+.salon-calc-body {
+  background: linear-gradient(180deg, #22252c 0%, #121419 100%);
+  box-shadow:
+    0 calc(18 * var(--u)) calc(34 * var(--u)) rgba(15, 20, 30, 0.24),
+    0 calc(4 * var(--u)) calc(10 * var(--u)) rgba(15, 20, 30, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.salon-calc-lcd {
+  background: linear-gradient(180deg, #c3c8b6 0%, #aeb4a0 100%);
+  box-shadow:
+    inset 0 calc(2 * var(--u)) calc(5 * var(--u)) rgba(20, 24, 33, 0.35),
+    inset 0 0 0 1px rgba(20, 24, 33, 0.22);
+}
+
+/* Hero payoff elements */
+.salon-payoff-item {
+  opacity: 0;
+  transform: translate3d(0, calc(18 * var(--u)), 0);
+  transition:
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1) var(--payoff-delay, 0s),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--payoff-delay, 0s);
+}
+
+.salon-payoff[data-active="true"] .salon-payoff-item {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
 /* Fixed header: subtle dark scrim before scroll, crisp frosted bone over sheet */
 .salon-nav {
   color: var(--cream);
@@ -396,20 +466,7 @@
     background-color 0.4s ease;
 }
 
-/* Hero payoff elements */
-.salon-payoff-item {
-  opacity: 0;
-  transform: translate3d(0, calc(18 * var(--u)), 0);
-  transition:
-    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1) var(--payoff-delay, 0s),
-    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--payoff-delay, 0s);
-}
-
-.salon-payoff[data-active="true"] .salon-payoff-item {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
-}
-
+/* Responsive section grid & sizing adjustments driven by spec */
 .salon-nav-inner {
   padding: calc(26 * var(--u)) calc(46 * var(--u));
   gap: calc(40 * var(--u));
@@ -516,62 +573,6 @@
   font-size: calc(15 * var(--u));
   line-height: 1.4;
   margin-top: calc(6 * var(--u));
-}
-
-/* Receipt torn bottom edge using explicit longhand mask properties
- * (avoids LightningCSS shorthand issues) and crisp repeating SVG teeth. */
-.salon-receipt-shadow {
-  filter: drop-shadow(
-      0 calc(6 * var(--u)) calc(12 * var(--u)) rgba(20, 24, 33, 0.12)
-    )
-    drop-shadow(0 1px 0 rgba(20, 24, 33, 0.06));
-}
-
-.salon-receipt-paper {
-  --tooth-w: calc(12 * var(--u));
-  --tooth-h: calc(7 * var(--u));
-  -webkit-mask-image:
-    linear-gradient(#000, #000),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 7' preserveAspectRatio='none'%3E%3Cpolygon points='0,0 12,0 6,7' fill='%23000'/%3E%3C/svg%3E");
-  -webkit-mask-position:
-    top left,
-    bottom left;
-  -webkit-mask-size:
-    100% calc(100% - var(--tooth-h) + 0.75px),
-    var(--tooth-w) var(--tooth-h);
-  -webkit-mask-repeat: no-repeat, repeat-x;
-  mask-image:
-    linear-gradient(#000, #000),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 7' preserveAspectRatio='none'%3E%3Cpolygon points='0,0 12,0 6,7' fill='%23000'/%3E%3C/svg%3E");
-  mask-position:
-    top left,
-    bottom left;
-  mask-size:
-    100% calc(100% - var(--tooth-h) + 0.75px),
-    var(--tooth-w) var(--tooth-h);
-  mask-repeat: no-repeat, repeat-x;
-}
-
-/* Calculator tactile cream keys */
-.salon-calc-key {
-  background: linear-gradient(180deg, #f4f0e7 0%, #ddd7ca 100%);
-  box-shadow: 0 2px 0 #8d8778;
-  color: #141821;
-}
-
-.salon-calc-body {
-  background: linear-gradient(180deg, #22252c 0%, #121419 100%);
-  box-shadow:
-    0 calc(18 * var(--u)) calc(34 * var(--u)) rgba(15, 20, 30, 0.24),
-    0 calc(4 * var(--u)) calc(10 * var(--u)) rgba(15, 20, 30, 0.16),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
-}
-
-.salon-calc-lcd {
-  background: linear-gradient(180deg, #c3c8b6 0%, #aeb4a0 100%);
-  box-shadow:
-    inset 0 calc(2 * var(--u)) calc(5 * var(--u)) rgba(20, 24, 33, 0.35),
-    inset 0 0 0 1px rgba(20, 24, 33, 0.22);
 }
 
 .salon-prices-sticky {
@@ -705,5 +706,171 @@
   .salon-faq-answer {
     font-size: calc(17 * var(--u));
     padding-left: calc(60 * var(--u));
+  }
+}
+
+@media (max-width: 767px) {
+  .salon-nav-inner {
+    padding: calc(22 * var(--u)) calc(20 * var(--u));
+    gap: calc(20 * var(--u));
+  }
+
+  .salon-burger {
+    width: calc(28 * var(--u));
+    height: calc(19 * var(--u));
+    --burger-shift: calc(8.5 * var(--u));
+  }
+
+  .salon-nav-cta {
+    font-size: calc(13 * var(--u));
+  }
+
+  .salon-nav-wordmark {
+    font-size: calc(13 * var(--u));
+    letter-spacing: 0.1em;
+  }
+
+  .salon-menu-list button {
+    font-size: calc(52 * var(--u));
+  }
+
+  .salon-cue {
+    bottom: calc(30 * var(--u));
+  }
+
+  .salon-cue-label {
+    font-size: calc(14 * var(--u));
+  }
+
+  .salon-payoff {
+    bottom: calc(40 * var(--u));
+    gap: calc(20 * var(--u));
+    width: calc(100% - 40 * var(--u));
+  }
+
+  .salon-payoff-line {
+    font-size: calc(40 * var(--u));
+  }
+
+  .salon-payoff-actions {
+    gap: calc(8 * var(--u));
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: calc(360 * var(--u));
+  }
+
+  .salon-payoff-actions .salon-btn {
+    padding: calc(16 * var(--u)) calc(20 * var(--u));
+  }
+
+  .salon-payoff-actions .salon-payoff-primary {
+    flex: 1 0 100%;
+  }
+
+  .salon-payoff-actions .salon-payoff-secondary {
+    flex: 1 1 calc(50% - 4 * var(--u));
+  }
+
+  .salon-story-grid {
+    grid-template-columns: 1fr;
+    row-gap: calc(40 * var(--u));
+    padding: calc(110 * var(--u)) calc(20 * var(--u)) 0;
+  }
+
+  .salon-story-label {
+    font-size: calc(28 * var(--u));
+  }
+
+  .salon-story-headline {
+    font-size: calc(52 * var(--u));
+    margin-top: calc(28 * var(--u));
+    margin-bottom: calc(26 * var(--u));
+  }
+
+  .salon-story-body {
+    font-size: calc(17 * var(--u));
+    max-width: none;
+  }
+
+  .salon-story-btn-wrap {
+    margin-top: calc(32 * var(--u));
+  }
+
+  .salon-services-grid {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: calc(10 * var(--u));
+    row-gap: calc(28 * var(--u));
+    padding: calc(64 * var(--u)) calc(20 * var(--u)) 0;
+  }
+
+  .salon-service-title {
+    font-size: calc(15 * var(--u));
+    margin-top: calc(16 * var(--u));
+  }
+
+  .salon-service-caption {
+    font-size: calc(13.5 * var(--u));
+  }
+
+  .salon-prices-sticky {
+    padding: calc(96 * var(--u)) calc(20 * var(--u)) 0;
+  }
+
+  .salon-prices-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: calc(22 * var(--u));
+  }
+
+  .salon-prices-headline {
+    font-size: calc(40 * var(--u));
+    white-space: normal;
+  }
+
+  .salon-calcs-grid {
+    grid-template-columns: 1fr;
+    gap: calc(40 * var(--u));
+    margin-top: calc(40 * var(--u));
+  }
+
+  .salon-calc-col {
+    width: calc(320 * var(--u));
+  }
+
+  .salon-faq-wrap {
+    padding: 0 calc(20 * var(--u)) calc(84 * var(--u));
+  }
+
+  .salon-faq-eyebrow {
+    font-size: calc(24 * var(--u));
+  }
+
+  .salon-faq-heading {
+    font-size: calc(34 * var(--u));
+    line-height: 1;
+  }
+
+  .salon-faq-lead {
+    font-size: calc(15 * var(--u));
+    max-width: none;
+  }
+
+  .salon-faq-index {
+    font-size: calc(12 * var(--u));
+  }
+
+  .salon-faq-title {
+    font-size: calc(22 * var(--u));
+    line-height: 1.08;
+  }
+
+  .salon-faq-icon {
+    width: calc(20 * var(--u));
+    height: calc(20 * var(--u));
+  }
+
+  .salon-faq-answer {
+    font-size: calc(15.5 * var(--u));
+    padding: 0 0 calc(22 * var(--u)) calc(46 * var(--u));
   }
 }
