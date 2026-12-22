@@ -496,3 +496,24 @@
 .salon-story-btn-wrap {
   margin-top: calc(40 * var(--u));
 }
+
+.salon-services-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  column-gap: calc(10 * var(--u));
+  row-gap: calc(30 * var(--u));
+  padding: calc(72 * var(--u)) calc(29 * var(--u)) 0;
+}
+
+.salon-service-title {
+  font-size: calc(22 * var(--u));
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  margin-top: calc(24 * var(--u));
+}
+
+.salon-service-caption {
+  font-size: calc(15 * var(--u));
+  line-height: 1.4;
+  margin-top: calc(6 * var(--u));
+}
