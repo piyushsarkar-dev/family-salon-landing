@@ -1,3 +1,5 @@
+import type { MenuLinkItem } from "./types";
+
 export const BRAND = {
   name: "Family Salon",
   subtitle: "Barbershop",
@@ -26,6 +28,12 @@ export const LAYOUT = {
   CHAIR_PROGRESS_THRESHOLD: 0.995,
   LINK_SCROLL_DURATION_S: 2.2,
 } as const;
+
+export const MENU_LINKS: MenuLinkItem[] = [
+  { label: "Story", target: "story" },
+  { label: "Services", target: "services" },
+  { label: "Prices", target: "prices" },
+];
 
 export function clamp(value: number, min = 0, max = 1): number {
   return Math.min(max, Math.max(min, value));
