@@ -1,4 +1,4 @@
-import type { MenuLinkItem, PriceColumn, ServiceItem } from "./types";
+import type { FaqItem, MenuLinkItem, PriceColumn, ServiceItem } from "./types";
 
 export const BRAND = {
   name: "Family Salon",
@@ -116,6 +116,56 @@ export const CALC_KEYS: readonly string[] = [
   "=",
 ];
 
+export const FAQ_ITEMS: FaqItem[] = [
+  {
+    id: "01",
+    title: "Do I need an appointment?",
+    content:
+      "Walk-ins are always welcome, though booking ahead secures your preferred barber and time slot — especially on Friday afternoons and weekends.",
+  },
+  {
+    id: "02",
+    title: "What services do you offer?",
+    content:
+      "Precision haircuts, skin fades, textured crops, beard sculpting, and traditional hot-towel straight-razor shaves — finished with classic tonic and styling.",
+  },
+  {
+    id: "03",
+    title: "How long does a visit take?",
+    content:
+      "A standard haircut runs 35 to 45 minutes. Pair it with a beard trim or hot-towel shave and allow about 60 to 75 minutes so nothing is ever rushed.",
+  },
+  {
+    id: "04",
+    title: "What makes your shave special?",
+    content:
+      "We prep the skin with steamed eucalyptus towels, rich badger-brushed lather, and two careful passes with a fresh straight blade, followed by a cool balm finish.",
+  },
+  {
+    id: "05",
+    title: "Do you serve the whole family?",
+    content:
+      "Yes — Family Salon welcomes gentlemen, young adults, and kids alike. Every chair is set up for calm, unhurried grooming suited to each generation.",
+  },
+  {
+    id: "06",
+    title: "Which payment methods work?",
+    content:
+      "We accept cash, all major debit and credit cards, and contactless mobile payments right at the counter once you step out of the chair.",
+  },
+  {
+    id: "07",
+    title: "Can I reschedule my slot?",
+    content:
+      "Of course. Just call or stop by at least two hours before your appointment and we will gladly shift your booking to a better time.",
+  },
+  {
+    id: "08",
+    title: "When are the doors open?",
+    content:
+      "We open Tuesday through Sunday from 9:00 AM to 8:00 PM. Drop in early for a quiet morning cut or swing by after work before closing.",
+  },
+];
 
 export function clamp(value: number, min = 0, max = 1): number {
   return Math.min(max, Math.max(min, value));

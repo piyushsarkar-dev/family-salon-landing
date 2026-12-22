@@ -22,6 +22,12 @@ export type MenuLinkItem = {
   target: "story" | "services" | "prices";
 };
 
+export type FaqItem = {
+  id: string;
+  title: string;
+  content: string;
+};
+
 export type ReceiptHandle = {
   setPrint: (progress: number) => void;
   measure: () => void;
