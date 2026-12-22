@@ -395,3 +395,73 @@
     opacity 0.3s ease,
     background-color 0.4s ease;
 }
+
+/* Hero payoff elements */
+.salon-payoff-item {
+  opacity: 0;
+  transform: translate3d(0, calc(18 * var(--u)), 0);
+  transition:
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1) var(--payoff-delay, 0s),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--payoff-delay, 0s);
+}
+
+.salon-payoff[data-active="true"] .salon-payoff-item {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.salon-nav-inner {
+  padding: calc(26 * var(--u)) calc(46 * var(--u));
+  gap: calc(40 * var(--u));
+}
+
+.salon-burger {
+  width: calc(32 * var(--u));
+  height: calc(22 * var(--u));
+  --burger-shift: calc(10 * var(--u));
+}
+
+.salon-nav-cta {
+  font-size: calc(16 * var(--u));
+  letter-spacing: 0.05em;
+}
+
+.salon-nav-wordmark {
+  font-size: calc(19 * var(--u));
+  letter-spacing: 0.14em;
+}
+
+.salon-menu-list button {
+  font-size: calc(96 * var(--u));
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+.salon-cue {
+  bottom: calc(34 * var(--u));
+}
+
+.salon-cue-label {
+  font-size: calc(16 * var(--u));
+  letter-spacing: 0.06em;
+}
+
+.salon-cue-chevron {
+  width: calc(28 * var(--u));
+  height: calc(14 * var(--u));
+}
+
+.salon-payoff {
+  bottom: calc(64 * var(--u));
+  gap: calc(26 * var(--u));
+}
+
+.salon-payoff-line {
+  font-size: calc(52 * var(--u));
+  line-height: 1;
+  letter-spacing: -0.005em;
+}
+
+.salon-payoff-actions {
+  gap: calc(12 * var(--u));
+}
