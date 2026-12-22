@@ -1,4 +1,4 @@
-import { BRAND } from "@/lib/constants";
+import { BRAND, FAQ_ITEMS, PRICE_COLUMNS, SERVICES } from "@/lib/constants";
 import { archivo, dmMono, instrumentSerif, inter } from "@/lib/fonts";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
@@ -65,6 +65,60 @@ export const metadata: Metadata = {
   },
 };
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BarberShop",
+      name: BRAND.name,
+      description:
+        "Classic barbershop serving precision haircuts, skin fades, beard sculpting, and hot-towel straight-razor shaves since 2004.",
+      foundingDate: "2004",
+      priceRange: "$$",
+      image: new URL("/images/street-facade.webp", siteUrl).toString(),
+      openingHoursSpecification: [
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: [
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday",
+          ],
+          opens: "09:00",
+          closes: "20:00",
+        },
+      ],
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Barbershop Services",
+        itemListElement: PRICE_COLUMNS[0].lines.map((line) => ({
+          "@type": "Offer",
+          priceCurrency: "USD",
+          price: line.amount,
+          itemOffered: {
+            "@type": "Service",
+            name: line.label,
+          },
+        })),
+      },
+      knowsAbout: SERVICES.map((service) => service.title),
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: FAQ_ITEMS.map((item) => ({
+        "@type": "Question",
+        name: item.title,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.content,
+        },
+      })),
+    },
+  ],
+};
 
 type RootLayoutProps = {
   children: ReactNode;
@@ -76,7 +130,15 @@ const RootLayout = ({ children }: Readonly<RootLayoutProps>) => {
       lang="en"
       className={`${archivo.variable} ${instrumentSerif.variable} ${inter.variable} ${dmMono.variable} antialiased`}
       suppressHydrationWarning>
-      <body className="bg-[#0F141E] text-[#F1EEE8]">{children}</body>
+      <body className="bg-[#0F141E] text-[#F1EEE8]">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
+        {children}
+      </body>
     </html>
   );
 };
